@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APT Sound Probe — TAURON Ekoenergia Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #091e22;
+    --bg-card: #0f2d33;
+    --bg-card-hover: #133a42;
+    --accent: #34d399;
+    --accent-dim: #1a8a5e;
+    --accent-glow: rgba(52, 211, 153, 0.15);
+    --text: #e8f0ed;
+    --text-dim: #8ba8a0;
+    --text-muted: #5a7a72;
+    --border: rgba(52, 211, 153, 0.12);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SLIDE BASE ─── */
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+    padding: 4vh 6vw 7vh;
+  }
+
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: radial-gradient(ellipse at 80% 30%, var(--accent-glow), transparent 70%);
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+    padding: 0.35em 1.2em;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    background: rgba(52, 211, 153, 0.06);
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .slide-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .slide-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    color: var(--text-dim);
+    max-width: 42em;
+    line-height: 1.7;
+  }
+
+  /* ─── BRAND FOOTER ─── */
+  .brand-footer {
+    position: absolute;
+    bottom: 2.5vh;
+    left: 6vw;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .brand-footer .logo-text {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .brand-footer .sep {
+    width: 1px;
+    height: 14px;
+    background: var(--text-muted);
+    opacity: 0.4;
+  }
+
+  /* ─── DIVIDER LINE ─── */
+  .slide-divider {
+    position: absolute;
+    bottom: 0;
+    left: 6vw;
+    right: 6vw;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ─── PAGE NUMBER ─── */
+  .page-num {
+    position: absolute;
+    bottom: 2.5vh;
+    right: 6vw;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 1 — COVER
+     ═══════════════════════════════════════════════ */
+  .slide-cover {
+    background:
+      linear-gradient(135deg, rgba(9,30,34,0.92) 0%, rgba(9,30,34,0.6) 50%, rgba(9,30,34,0.85) 100%),
+      url('https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1920&q=80') center/cover no-repeat;
+    justify-content: flex-end;
+    padding-bottom: 12vh;
+  }
+
+  .slide-cover .cover-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .slide-cover .cover-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .slide-cover h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+
+  .slide-cover h1 span {
+    display: block;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 0.55em;
+    font-weight: 400;
+    margin-top: 0.3em;
+  }
+
+  .slide-cover .cover-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    margin-top: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .slide-cover .cover-brand {
+    position: absolute;
+    top: 4vh;
+    left: 6vw;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .slide-cover .cover-brand .cb-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .slide-cover .cover-brand .cb-tag {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── PHOTO SLIDE BACKGROUNDS ─── */
+  .slide-photo-bg {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .slide-photo-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(9,30,34,0.93), rgba(9,30,34,0.75));
+    z-index: 0;
+  }
+  .slide-photo-bg > * { position: relative; z-index: 1; }
+  .slide-photo-bg > .slide-divider {
+    position: absolute;
+    z-index: 2;
+  }
+  .slide-photo-bg > .brand-footer {
+    position: absolute;
+    bottom: 2.5vh;
+    left: 6vw;
+    z-index: 2;
+  }
+  .slide-photo-bg > .page-num {
+    position: absolute;
+    bottom: 2.5vh;
+    right: 6vw;
+    z-index: 2;
+  }
+
+  .bg-turbine-row { background-image: url('https://images.unsplash.com/photo-1548337138-e87d889cc369?w=1920&q=80'); }
+  .bg-turbine-sunset { background-image: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1920&q=80'); }
+  .bg-turbine-field { background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1920&q=80'); }
+  .bg-turbine-close { background-image: url('https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?w=1920&q=80'); }
+  .bg-turbine-sky { background-image: url('https://images.unsplash.com/photo-1509390836518-d7e0e8bfc3e1?w=1920&q=80'); }
+
+  /* ─── DUAL BRAND HEADER ─── */
+  .dual-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .dual-brand .brand-sep {
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    opacity: 0.3;
+  }
+  .dual-brand .brand-unit {
+    display: flex;
+    flex-direction: column;
+  }
+  .dual-brand .brand-unit .bu-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .dual-brand .brand-unit .bu-sub {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ─── PRE-AUDIT SLIDE ─── */
+  .preaudit-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4vw;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+  .preaudit-layout .qr-wrap {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .preaudit-layout .qr-wrap img {
+    width: 180px;
+    height: 180px;
+  }
+  .preaudit-layout .qr-wrap .qr-url {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: #0d2b2f;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .preaudit-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .preaudit-feat {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+  }
+  .preaudit-feat h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .preaudit-feat p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── ANALYSIS PROCESS SLIDE ─── */
+  .analysis-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    align-items: start;
+    margin-top: 1.5rem;
+  }
+  .analysis-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .analysis-step {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+  .analysis-step .as-num {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: rgba(52,211,153,0.1);
+    border: 1.5px solid var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .analysis-step h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .analysis-step p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .analysis-highlight {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .ah-item {
+    text-align: center;
+  }
+  .ah-item .ah-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .ah-item .ah-val {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .ah-item .ah-lbl {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* green glow orb on cover */
+  .slide-cover::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52,211,153,0.08), transparent 65%);
+    pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 2 — WYZWANIE
+     ═══════════════════════════════════════════════ */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 6vw;
+    align-items: center;
+    width: 100%;
+  }
+
+  .stat-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    transition: background 0.3s;
+  }
+
+  .stat-card:hover { background: var(--bg-card-hover); }
+
+  .stat-card .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-card .stat-label {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+  }
+
+  .problem-text {
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-top: 1rem;
+  }
+
+  .problem-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .problem-quote {
+    margin-top: 2rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 3 — PROCESS TIMELINE
+     ═══════════════════════════════════════════════ */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 5%;
+    right: 5%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--accent-dim));
+    opacity: 0.4;
+  }
+
+  .timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 0 0.5rem;
+  }
+
+  .timeline-step .step-dot {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(52,211,153,0.15);
+  }
+
+  .timeline-step .step-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .timeline-step .step-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 14em;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 4 — PRODUCT
+     ═══════════════════════════════════════════════ */
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    align-items: center;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .spec-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.4rem;
+    text-align: center;
+  }
+
+  .spec-card .spec-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .spec-card .spec-val {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .spec-card .spec-lbl {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .device-placeholder {
+    background: linear-gradient(145deg, var(--bg-card), #0a2429);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    height: 100%;
+    min-height: 35vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .device-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(52,211,153,0.06), transparent 70%);
+  }
+
+  .device-placeholder .dp-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .device-placeholder .dp-label {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    position: relative;
+    z-index: 1;
+  }
+
+  .device-placeholder .dp-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 5 — SCREENSHOTS GRID
+     ═══════════════════════════════════════════════ */
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .screenshot-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .screenshot-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .screenshot-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .screenshot-card .sc-caption {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.45;
+  }
+
+  /* 2-col variant */
+  .screenshot-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .screenshot-grid-2 .screenshot-card img {
+    max-height: 28vh;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 6 — WORKFLOW
+     ═══════════════════════════════════════════════ */
+  .workflow-steps {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .wf-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.7rem 1.3rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .wf-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 7 — RESULTS CARDS
+     ═══════════════════════════════════════════════ */
+  .result-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .result-card {
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 2rem 2.2rem;
+  }
+
+  .result-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+  }
+
+  .result-card p {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+
+  .spectrogram-wrap {
+    margin-top: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 60%;
+  }
+
+  .spectrogram-wrap img {
+    width: 100%;
+    max-height: 16vh;
+    object-fit: contain;
+    display: block;
+  }
+
+  .spectrogram-wrap .sp-caption {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 8 — STATS GRID
+     ═══════════════════════════════════════════════ */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .stats-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .stats-item:hover {
+    border-color: var(--accent-dim);
+  }
+
+  .stats-item .si-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stats-item .si-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 9 — BENEFITS
+     ═══════════════════════════════════════════════ */
+  .benefits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .benefit-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.6rem 2rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    transition: background 0.3s;
+  }
+
+  .benefit-item:hover { background: var(--bg-card-hover); }
+
+  .benefit-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 50%;
+  }
+
+  .benefit-item .bi-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: rgba(52,211,153,0.1);
+    border: 1px solid var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  .benefit-item .bi-text h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+
+  .benefit-item .bi-text p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 10 — CLIENT RECEPTION
+     ═══════════════════════════════════════════════ */
+  .quote-block {
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 3rem 3.5rem;
+    margin: 2rem 0;
+    max-width: 50em;
+  }
+
+  .quote-block p {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  .follow-text {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 50em;
+    margin-top: 2rem;
+  }
+
+  /* ═══════════════════════════════════════════════
+     SLIDE 11 — CLOSING
+     ═══════════════════════════════════════════════ */
+  .slide-closing {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(52,211,153,0.06), transparent 60%),
+      var(--bg-deep);
+  }
+
+  .closing-logo {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .closing-tagline {
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .closing-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 2rem;
+  }
+
+  .closing-contact {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 2;
+  }
+
+  .closing-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ═══════════════════════════════════════════════
+     ANIMATIONS
+     ═══════════════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-cover .cover-content > * {
+    animation: fadeUp 0.8s ease-out both;
+  }
+  .slide-cover .cover-content > :nth-child(1) { animation-delay: 0.2s; }
+  .slide-cover .cover-content > :nth-child(2) { animation-delay: 0.4s; }
+  .slide-cover .cover-content > :nth-child(3) { animation-delay: 0.6s; }
+
+  /* ═══════════════════════════════════════════════
+     PRINT STYLES
+     ═══════════════════════════════════════════════ */
+  @media print {
+    html { scroll-snap-type: none; }
+    .slide {
+      page-break-after: always;
+      height: 100vh;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide:last-child { page-break-after: avoid; }
+    body { -webkit-print-color-adjust: exact; }
+  }
+
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+
+  /* ═══════════════════════════════════════════════
+     RESPONSIVE
+     ═══════════════════════════════════════════════ */
+  @media (max-width: 900px) {
+    .split-layout,
+    .product-layout,
+    .result-cards,
+    .screenshot-grid,
+    .screenshot-grid-2,
+    .benefits-list,
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    .timeline {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 2rem;
+    }
+    .benefit-item:last-child:nth-child(odd) { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-cover">
+  <div class="cover-brand">
+    <div class="dual-brand">
+      <div class="brand-unit">
+        <div class="bu-name">Chord&acirc;ta<sup style="font-size:0.5em">&reg;</sup></div>
+        <div class="bu-sub">Powering Wind with Data</div>
+      </div>
+      <div class="brand-sep">&times;</div>
+      <div class="brand-unit">
+        <div class="bu-name">Acoustic Probe Technologies</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-content">
+    <div class="cover-tag">Case Study &mdash; Farma Wiatrowa Lipniki</div>
+    <h1>APT Sound Probe<br>w&nbsp;akcji<span>TAURON Ekoenergia &mdash; predykcyjny monitoring akustyczny</span></h1>
+    <p class="cover-subtitle">Jak daliśmy serwisantom &bdquo;uszy&rdquo; do każdej turbiny wiatrowej</p>
+  </div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 2 — WYZWANIE
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-photo-bg bg-turbine-row">
+  <div class="badge">Wyzwanie</div>
+  <div class="split-layout">
+    <div>
+      <div class="slide-title">Turbiny starzejące się<br>szybciej niż <em>SCADA reaguje</em></div>
+      <p class="problem-text">
+        Turbiny na farmie Lipniki mają <strong>ponad 15 lat eksploatacji</strong>. Tradycyjny system SCADA reaguje na uszkodzenia dopiero, gdy parametry temperatury lub wibracji przekroczą progi alarmowe &mdash; często za&nbsp;późno, by uniknąć kosztownej awarii.
+      </p>
+      <p class="problem-quote">
+        TAURON potrzebował systemu wczesnego ostrzegania, który da serwisantom &bdquo;uszy&rdquo; do każdej turbiny.
+      </p>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">turbin na farmie Lipniki</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30,75</div>
+        <div class="stat-label">MW mocy zainstalowanej</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">&gt;15</div>
+        <div class="stat-label">lat eksploatacji turbiny Senvion MM92</div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">02 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 3 — PROCESS
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-photo-bg bg-turbine-sunset">
+  <div class="badge">Przebieg projektu</div>
+  <div class="slide-title">Sprawdzony proces <em>wdrożenia</em></div>
+  <p class="lead">Od audytu technicznego po wykrycie realnych anomalii &mdash; powtarzalna metodyka, którą stosujemy na każdej farmie.</p>
+  <div class="timeline">
+    <div class="timeline-step">
+      <div class="step-dot">1</div>
+      <div class="step-title">Audyt i dobór turbin</div>
+      <div class="step-desc">Analiza stanu technicznego, historii serwisowej i danych SCADA</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">2</div>
+      <div class="step-title">Instalacja sond</div>
+      <div class="step-desc">Montaż sond APT Sound Probe na wybranych turbinach</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">3</div>
+      <div class="step-title">Konfiguracja łączności</div>
+      <div class="step-desc">Połączenie 4G sonda&ndash;chmura z lokalnym buforowaniem</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">4</div>
+      <div class="step-title">Dostarczenie platformy</div>
+      <div class="step-desc">Aplikacja webowa, dashboard 3D, system alertów i powiadomień</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">5</div>
+      <div class="step-title">Analiza akustyczna</div>
+      <div class="step-desc">Zespół ekspertów analizuje materiał, trenuje modele AI</div>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">6</div>
+      <div class="step-title">Wykrycie anomalii</div>
+      <div class="step-desc">Potwierdzenie wartości systemu &mdash; realne wykrycia usterek</div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">03 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 4 — PRODUCT
+     ══════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="badge">Rozwiązanie</div>
+  <div class="product-layout">
+    <div>
+      <div class="slide-title">Sonda <em>APT Sound Probe</em></div>
+      <p class="lead">Kompaktowe urządzenie, które daje serwisantom stały słuch na każdej maszynie. Nasłuchuje 24/7, analizuje dźwięk algorytmami AI bezpośrednio na urządzeniu i przesyła wyniki przez sieć 4G.</p>
+      <p class="lead" style="margin-top:0.8rem">Surowe audio nie opuszcza urządzenia &mdash; do chmury trafiają tylko wyniki analizy i skompresowane nagrania.</p>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <span class="spec-icon">&#9201;</span>
+          <div class="spec-val">24/7</div>
+          <div class="spec-lbl">Ciągły monitoring</div>
+        </div>
+        <div class="spec-card">
+          <span class="spec-icon">&#9889;</span>
+          <div class="spec-val">~40 ms</div>
+          <div class="spec-lbl">Inferencja Edge AI</div>
+        </div>
+        <div class="spec-card">
+          <span class="spec-icon">&#128225;</span>
+          <div class="spec-val">4G</div>
+          <div class="spec-lbl">Transmisja z buforowaniem</div>
+        </div>
+        <div class="spec-card">
+          <span class="spec-icon">&#128200;</span>
+          <div class="spec-val">95%</div>
+          <div class="spec-lbl">Kompresja pasma</div>
+        </div>
+      </div>
+    </div>
+    <div class="device-placeholder">
+      <div class="dp-icon">&#127897;</div>
+      <div class="dp-label">APT Sound Probe</div>
+      <div class="dp-sub">Edge AI &middot; 4G &middot; Hailo-8</div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">04 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 5 — PLATFORM SCREENSHOTS
+     ══════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="badge">Platforma</div>
+  <div class="slide-title">Platforma <em>monitoringu</em></div>
+  <p class="lead">Kompletne środowisko dla zespołu utrzymania ruchu &mdash; od wizualizacji 3D farmy po szczegółowe KPI i historię nagrań.</p>
+  <div class="screenshot-grid">
+    <div class="screenshot-card">
+      <img src="img/E1_farm_overview_3d.png" alt="Wizualizacja 3D farmy" loading="lazy">
+      <div class="sc-caption">Wizualizacja 3D farmy &mdash; 15 turbin w czasie rzeczywistym</div>
+    </div>
+    <div class="screenshot-card">
+      <img src="img/A1_dashboard_main.png" alt="Dashboard" loading="lazy">
+      <div class="sc-caption">Dashboard z wykresem amplitud i listą nagrań</div>
+    </div>
+    <div class="screenshot-card">
+      <img src="img/C3_kpi.png" alt="KPI Dashboard" loading="lazy">
+      <div class="sc-caption">Dashboard KPI &mdash; metryki floty, pipeline, detekcji AI</div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">05 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 6 — ALERT WORKFLOW
+     ══════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="badge">Alerty i reakcja</div>
+  <div class="slide-title">Od wykrycia do decyzji<br><em>w kilka sekund</em></div>
+  <div class="workflow-steps">
+    <div class="wf-step">AI wykrywa anomalię</div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-step">E-mail do serwisanta</div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-step">Kliknięcie otwiera nagranie</div>
+    <div class="wf-arrow">&rarr;</div>
+    <div class="wf-step">Odsłuch i decyzja</div>
+  </div>
+  <div class="screenshot-grid-2">
+    <div class="screenshot-card">
+      <img src="img/C1_alerty_lista.png" alt="Lista alertów" loading="lazy">
+      <div class="sc-caption">Lista alertów z priorytetami i statusami</div>
+    </div>
+    <div class="screenshot-card">
+      <img src="img/B3_anomaly_modal.png" alt="Kategoryzacja anomalii" loading="lazy">
+      <div class="sc-caption">Kategoryzacja i odsłuch anomalii &mdash; kilka kliknięć</div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">06 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 7 — ANALIZA AKUSTYCZNA I MODELE AI
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-photo-bg bg-turbine-sunset">
+  <div class="badge">Analiza i modele AI</div>
+  <div class="slide-title">Budujemy dedykowane modele<br><em>sieci neuronowych</em></div>
+  <p class="lead">Nasz zespół analityków akustycznych przeprowadza kompleksową analizę materiału z każdej turbiny. Na tej podstawie tworzymy i dopracowujemy modele AI, które trafiają bezpośrednio na sondy.</p>
+  <div class="analysis-layout">
+    <div class="analysis-steps">
+      <div class="analysis-step">
+        <div class="as-num">1</div>
+        <div>
+          <h4>Zbieranie danych baseline</h4>
+          <p>Sonda zbiera materiał audio przez 48&ndash;72h w fazie LEARNING &mdash; budujemy profil akustyczny zdrowej turbiny</p>
+        </div>
+      </div>
+      <div class="analysis-step">
+        <div class="as-num">2</div>
+        <div>
+          <h4>Analiza ekspercka</h4>
+          <p>Zespół analityków odsłuchuje, taguje i kategoryzuje nagrania &mdash; każda anomalia jest opisana i zweryfikowana</p>
+        </div>
+      </div>
+      <div class="analysis-step">
+        <div class="as-num">3</div>
+        <div>
+          <h4>Trening sieci neuronowej</h4>
+          <p>Na podstawie zebranych danych trenujemy model autokodera dedykowany konkretnej turbinie &mdash; uczy się rozpoznawać &bdquo;normalne&rdquo; brzmienie maszyny</p>
+        </div>
+      </div>
+      <div class="analysis-step">
+        <div class="as-num">4</div>
+        <div>
+          <h4>Iteracja i wdrożenie</h4>
+          <p>Model jest dopracowywany w kolejnych iteracjach, a następnie deployowany na sondę &mdash; inferencja bezpośrednio na urządzeniu w &lt;40ms</p>
+        </div>
+      </div>
+    </div>
+    <div class="analysis-highlight">
+      <div class="ah-item">
+        <span class="ah-icon">&#129504;</span>
+        <div class="ah-val">3 iteracje</div>
+        <div class="ah-lbl">Każda kolejna wersja modelu lepsza od poprzedniej</div>
+      </div>
+      <div class="ah-item">
+        <span class="ah-icon">&#127919;</span>
+        <div class="ah-val">Per-turbina</div>
+        <div class="ah-lbl">Dedykowany model dla każdej maszyny &mdash; uwzględnia jej unikalną charakterystykę</div>
+      </div>
+      <div class="ah-item">
+        <span class="ah-icon">&#9889;</span>
+        <div class="ah-val">Edge AI</div>
+        <div class="ah-lbl">Inferencja na sondzie &mdash; bez potrzeby wysyłania audio do chmury</div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">07 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 7 — KEY RESULTS
+     ══════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="badge">Osiągnięcia</div>
+  <div class="slide-title">Kluczowe <em>osiągnięcia</em></div>
+  <div class="result-cards">
+    <div class="result-card">
+      <h3>Wykrycie uszkodzenia łożyska przed reakcją SCADA</h3>
+      <p>Sonda zarejestrowała sygnał akustyczny, gdy SCADA nie wykazywał odchyleń. Serwis potwierdził uszkodzenie. Wczesna informacja = planowana naprawa zamiast awaryjnego przestoju.</p>
+    </div>
+    <div class="result-card">
+      <h3>Wykrycie usterki niewidocznej dla SCADA</h3>
+      <p>Zidentyfikowany defekt wentylatora chłodzenia. SCADA nie zarejestrował niczego &mdash; czujniki temperatury i wibracji nie obejmują tej klasy usterek. Metoda akustyczna &mdash; jedyne źródło informacji.</p>
+    </div>
+  </div>
+  <div class="spectrogram-wrap">
+    <img src="img/fig04_anomaly1_spectrogram.png" alt="Spektrogram anomalii łożyska" loading="lazy">
+    <div class="sp-caption">Spektrogram anomalii łożyska &mdash; sygnatura akustyczna wykryta przez sondę APT</div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">08 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 8 — STATS
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-photo-bg bg-turbine-field">
+  <div class="badge">W liczbach</div>
+  <div class="slide-title">Projekt <em>w liczbach</em></div>
+  <div class="stats-grid">
+    <div class="stats-item">
+      <div class="si-num">33 000+</div>
+      <div class="si-label">przeanalizowanych nagrań</div>
+    </div>
+    <div class="stats-item">
+      <div class="si-num">55+</div>
+      <div class="si-label">godzin materiału audio</div>
+    </div>
+    <div class="stats-item">
+      <div class="si-num">3</div>
+      <div class="si-label">potwierdzone anomalie krytyczne</div>
+    </div>
+    <div class="stats-item">
+      <div class="si-num">9</div>
+      <div class="si-label">dodatkowych przypadków do analizy</div>
+    </div>
+    <div class="stats-item">
+      <div class="si-num">2 500+</div>
+      <div class="si-label">otagowanych próbek z weryfikacją</div>
+    </div>
+    <div class="stats-item">
+      <div class="si-num">3</div>
+      <div class="si-label">iteracje modelu AI</div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">09 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 9 — BENEFITS
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-photo-bg bg-turbine-close">
+  <div class="badge">Korzyści</div>
+  <div class="slide-title">Korzyści dla <em>operatora farmy</em></div>
+  <div class="benefits-list">
+    <div class="benefit-item">
+      <div class="bi-icon">&#9200;</div>
+      <div class="bi-text">
+        <h4>Wcześniejsze wykrywanie usterek</h4>
+        <p>Sygnał akustyczny pojawia się przed alertami SCADA, dając czas na planowaną interwencję</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="bi-icon">&#128065;</div>
+      <div class="bi-text">
+        <h4>Nowa klasa diagnostyki</h4>
+        <p>Wykrywa usterki niewidoczne dla czujników temperatury i wibracji</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="bi-icon">&#128176;</div>
+      <div class="bi-text">
+        <h4>Redukcja kosztów serwisowych</h4>
+        <p>Planowana naprawa zamiast awaryjnej wymiany komponentu</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="bi-icon">&#9889;</div>
+      <div class="bi-text">
+        <h4>Natychmiastowa reakcja</h4>
+        <p>E-mail &rarr; odsłuch &rarr; decyzja w kilka sekund</p>
+      </div>
+    </div>
+    <div class="benefit-item">
+      <div class="bi-icon">&#9881;</div>
+      <div class="bi-text">
+        <h4>Pełna automatyzacja</h4>
+        <p>Edge AI przetwarza na urządzeniu, alerty trafiają automatycznie</p>
+      </div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">10 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 10 — CLIENT RECEPTION
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-photo-bg bg-turbine-sky">
+  <div class="badge">Odbiór przez klienta</div>
+  <div class="slide-title">Sukces potwierdzony<br>przez <em>TAURON Ekoenergia</em></div>
+  <div class="quote-block">
+    <p>Projekt został odebrany z sukcesem. TAURON Ekoenergia potwierdził wartość podejścia akustycznego jako uzupełnienia dotychczasowego monitoringu i&nbsp;wyraził zainteresowanie dalszym rozwojem współpracy &mdash; rozszerzeniem na pełną flotę turbin.</p>
+  </div>
+  <p class="follow-text">
+    Rozwiązanie jest gotowe do replikacji. Każdy nowy klient przechodzi przez ten sam sprawdzony proces &mdash; od audytu i doboru turbin, przez instalację i&nbsp;konfigurację, po dostarczenie platformy i ciągły monitoring z zespołem analityków akustycznych.
+  </p>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">11 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 12 — PRE-AUDIT TOOL
+     ══════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="badge">Wypróbuj sam</div>
+  <div class="slide-title">Pre-Audit &mdash; <em>rozpocznij współpracę</em></div>
+  <p class="lead">Nasz formularz pre-audytu pozwala szybko ocenić potencjał wdrożenia monitoringu akustycznego na Twojej farmie. Wypełnij kilka pytań &mdash; przygotujemy wstępną analizę.</p>
+  <div class="preaudit-layout">
+    <div>
+      <div class="preaudit-features">
+        <div class="preaudit-feat">
+          <h4>&#128203; Ankieta techniczna</h4>
+          <p>Podstawowe informacje o farmie, turbinach i infrastrukturze sieciowej</p>
+        </div>
+        <div class="preaudit-feat">
+          <h4>&#9889; Szybka ocena</h4>
+          <p>Wstępna analiza możliwości wdrożenia w ciągu 48 godzin</p>
+        </div>
+        <div class="preaudit-feat">
+          <h4>&#128200; Raport potencjału</h4>
+          <p>Rekomendacja turbin do pilotażu i szacunkowy zakres projektu</p>
+        </div>
+        <div class="preaudit-feat">
+          <h4>&#127760; Dostęp online</h4>
+          <p>Formularz dostępny 24/7 &mdash; wystarczy zeskanować kod QR lub otworzyć link</p>
+        </div>
+      </div>
+    </div>
+    <div class="qr-wrap">
+      <img src="img/qr_preaudit.png" alt="QR Code — Pre-Audit">
+      <div class="qr-url">preaudit.acousticprobe.com</div>
+    </div>
+  </div>
+  <div class="brand-footer">
+    <span class="logo-text">Chord&acirc;ta</span>
+    <span class="sep"></span>
+    <span>Acoustic Probe Technologies</span>
+  </div>
+  <div class="page-num">12 / 13</div>
+  <div class="slide-divider"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDE 13 — CLOSING
+     ══════════════════════════════════════════════════════ -->
+<section class="slide slide-closing">
+  <div class="dual-brand" style="justify-content:center;margin-bottom:1.5rem">
+    <div class="brand-unit" style="align-items:center">
+      <div class="bu-name" style="font-size:2.8rem">Chord&acirc;ta<sup style="font-size:0.35em;vertical-align:super">&reg;</sup></div>
+    </div>
+    <div class="brand-sep" style="font-size:2rem">&times;</div>
+    <div class="brand-unit" style="align-items:center">
+      <div class="bu-name" style="font-size:2.8rem">Acoustic Probe Technologies</div>
+    </div>
+  </div>
+  <div class="closing-tagline">Powering Wind with Data</div>
+  <div class="closing-divider"></div>
+  <div class="closing-contact">
+    <a href="https://www.acousticprobe.com">www.acousticprobe.com</a><br>
+    <a href="https://chordata.pl">chordata.pl</a>
+  </div>
+</section>
+
+</body>
+</html>
